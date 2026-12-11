@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="1 human. 6 agents. 0 meetings." />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/header.svg" /><img src="./assets/light/header.svg" width="100%" alt="1 human. 6 agents. 0 meetings." /></picture>
 
 ### Tao Xia
 
@@ -14,7 +14,7 @@ I run six coding agents in parallel on one Mac, and build the tools that keep th
 
 <br/>
 
-<img src="./assets/upstream.svg" width="100%" alt="Upstream" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/upstream.svg" /><img src="./assets/light/upstream.svg" width="100%" alt="Upstream" /></picture>
 
 Merged into projects I depend on:
 
@@ -25,25 +25,19 @@ Merged into projects I depend on:
 
 <br/>
 
-<img src="./assets/built.svg" width="100%" alt="Built" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/built.svg" /><img src="./assets/light/built.svg" width="100%" alt="Built" /></picture>
 
 Build, queue, verify: three tools that let AI agents take an iOS app from compile to checked result.
 
-**[agent-build](https://github.com/xiatiandeairen/agent-build)** · Rust — fast Xcode and Cargo builds when many agents work in many worktrees: one build slot per project, caches stay warm.
+<p align="center"><a href="https://github.com/xiatiandeairen/agent-build"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-agent-build.svg" /><img src="./assets/light/card-agent-build.svg" width="32%" alt="agent-build" /></picture></a> <a href="https://github.com/xiatiandeairen/agent-quay"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-agent-quay.svg" /><img src="./assets/light/card-agent-quay.svg" width="32%" alt="agent-quay" /></picture></a> <a href="https://github.com/xiatiandeairen/agent-verify"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-agent-verify.svg" /><img src="./assets/light/card-agent-verify.svg" width="32%" alt="agent-verify" /></picture></a></p>
 
-<a href="https://github.com/xiatiandeairen/agent-build"><img src="./assets/replay-agent-build.svg" width="100%" alt="agent-build: replay of a real run" /></a>
-
-**[agent-quay](https://github.com/xiatiandeairen/agent-quay)** · Rust — a local queue and device lender: heavy commands take turns; simulators, real devices and test accounts go to one agent at a time.
-
-<a href="https://github.com/xiatiandeairen/agent-quay"><img src="./assets/replay-agent-quay.svg" width="100%" alt="agent-quay: replay of a real run" /></a>
-
-**[agent-verify](https://github.com/xiatiandeairen/agent-verify)** · Rust — rules a project must keep, each with its check: agents run them, the `av` CLI records every result and its evidence, an independent review signs off.
-
-<a href="https://github.com/xiatiandeairen/agent-verify"><img src="./assets/replay-agent-verify.svg" width="100%" alt="agent-verify: replay of a real run" /></a>
+- **[agent-build](https://github.com/xiatiandeairen/agent-build)** · Rust — fast Xcode and Cargo builds when many agents work in many worktrees: one build slot per project, caches stay warm.
+- **[agent-quay](https://github.com/xiatiandeairen/agent-quay)** · Rust — a local queue and device lender: heavy commands take turns; simulators, real devices and test accounts go to one agent at a time.
+- **[agent-verify](https://github.com/xiatiandeairen/agent-verify)** · Rust — rules a project must keep, each with its check: agents run them, the `av` CLI records every result and its evidence, an independent review signs off.
 
 <br/>
 
-<img src="./assets/more.svg" width="100%" alt="More" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/more.svg" /><img src="./assets/light/more.svg" width="100%" alt="More" /></picture>
 
 - [demo-reel](https://github.com/xiatiandeairen/demo-reel) — A short script → product demos recorded from real runs: MP4 for X and YouTube, GIF for READMEs
 - [repo-kit](https://github.com/xiatiandeairen/repo-kit) — GitHub work outside code: upstream issues and PRs, open-item follow-up, repo storefront audit
@@ -53,7 +47,7 @@ Build, queue, verify: three tools that let AI agents take an iOS app from compil
 
 <br/>
 
-<img src="./assets/footer.svg" width="100%" alt="Ship it." />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/footer.svg" /><img src="./assets/light/footer.svg" width="100%" alt="Ship it." /></picture>
 
 <div align="center">
 

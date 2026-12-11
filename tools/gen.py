@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generates the profile's pixel-art SVGs into assets/ (and the avatar PNG with --avatar).
+"""Generates the profile's pixel-art SVGs into assets/light/ and assets/dark/ (and assets/avatar.png).
 
-Every SVG has an opaque full-size background, so it reads the same on GitHub's light and dark themes,
-and carries its animation as SMIL whose base values are the complete picture: where animation does not
-run, the first frame is still whole. Replay text comes verbatim from real runs; the lines are in
-tools/replays.py, which says where the logs are.
+Each image comes in a light and a dark version; the README picks one per GitHub theme with <picture>,
+so the page looks native on both. Colours follow GitHub's own greys, with one coral accent.
+Animation is SMIL whose base values are the complete picture: where it does not run, the image is
+still whole. Text on the project cards comes verbatim from real runs (tools/cards.py says where).
 
-  python3 tools/gen.py            write assets/*.svg
+  python3 tools/gen.py            write assets/{light,dark}/*.svg
   python3 tools/gen.py --avatar   also write assets/avatar.png (needs cairosvg)
 """
 import html
@@ -15,15 +15,14 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
-
-ORANGE = "#FF5722"
-INK = "#111111"
-PAPER = "#FFF4EC"
-SKIN = "#F2C9A0"
-RED = "#E53935"
-DIM = "#8B949E"
-GREEN = "#3FB950"
 MONO = "ui-monospace,'SF Mono',Menlo,Consolas,'Noto Sans Mono CJK SC','PingFang SC',monospace"
+
+THEMES = {
+    "light": dict(page="#ffffff", bg="#f6f8fa", border="#d0d7de", fg="#1f2328", dim="#afb8c1", sub="#656d76",
+                  acc="#e5534b", ink="#1f2328", outline=None, skin="#f2c9a0", bar="#eaeef2", glint="#ffffff"),
+    "dark": dict(page="#0d1117", bg="#161b22", border="#30363d", fg="#e6edf3", dim="#484f58", sub="#8d96a0",
+                 acc="#f47067", ink="#0d1117", outline="#3d444d", skin="#e0b48a", bar="#0d1117", glint="#e6edf3"),
+}
 
 # 5x7 block font: one string per row, '#' is a lit block.
 FONT = {
@@ -36,8 +35,6 @@ FONT = {
     "G": [".####", "#....", "#....", "#..##", "#...#", "#...#", ".###."],
     "H": ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
     "I": ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"],
-    "J": ["..###", "...#.", "...#.", "...#.", "...#.", "#..#.", ".##.."],
-    "K": ["#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#"],
     "L": ["#....", "#....", "#....", "#....", "#....", "#....", "#####"],
     "M": ["#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#"],
     "N": ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"],
@@ -50,28 +47,16 @@ FONT = {
     "U": ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
     "V": ["#...#", "#...#", "#...#", "#...#", "#...#", ".#.#.", "..#.."],
     "W": ["#...#", "#...#", "#...#", "#.#.#", "#.#.#", "##.##", "#...#"],
-    "X": ["#...#", "#...#", ".#.#.", "..#..", ".#.#.", "#...#", "#...#"],
     "Y": ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."],
-    "Z": ["#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"],
     "0": [".###.", "#...#", "#..##", "#.#.#", "##..#", "#...#", ".###."],
     "1": ["..#..", ".##..", "..#..", "..#..", "..#..", "..#..", ".###."],
-    "2": [".###.", "#...#", "....#", "...#.", "..#..", ".#...", "#####"],
-    "3": ["####.", "....#", "....#", ".###.", "....#", "....#", "####."],
-    "4": ["...#.", "..##.", ".#.#.", "#..#.", "#####", "...#.", "...#."],
-    "5": ["#####", "#....", "####.", "....#", "....#", "#...#", ".###."],
     "6": [".###.", "#....", "#....", "####.", "#...#", "#...#", ".###."],
-    "7": ["#####", "....#", "...#.", "..#..", ".#...", ".#...", ".#..."],
-    "8": [".###.", "#...#", "#...#", ".###.", "#...#", "#...#", ".###."],
-    "9": [".###.", "#...#", "#...#", ".####", "....#", "....#", ".###."],
     ".": [".....", ".....", ".....", ".....", ".....", ".##..", ".##.."],
     "-": [".....", ".....", ".....", ".###.", ".....", ".....", "....."],
-    "/": ["....#", "...#.", "...#.", "..#..", ".#...", ".#...", "#...."],
-    ">": [".#...", "..#..", "...#.", "....#", "...#.", "..#..", ".#..."],
-    "_": [".....", ".....", ".....", ".....", ".....", ".....", "#####"],
     " ": [".....", ".....", ".....", ".....", ".....", ".....", "....."],
 }
 
-# Me: black hair, shades, red mouth (the same character as the X avatar).
+# Me: black hair, shades, mouth in the accent colour.
 ME = [
     "....KKKKKKKK....",
     "...KKKKKKKKKK...",
@@ -89,18 +74,21 @@ ME = [
     ".KKKKKKKKKKKKKK.",
     "KKKKKKKKKKKKKKKK",
 ]
+# An agent: screen face, antenna, feet.
 ROBOT = [
     ".....K.....",
     "....KKK....",
-    "KKKKKKKKKKK",
-    "KKKKKKKKKKK",
-    "KKK..K..KKK",
-    "KKK..K..KKK",
-    "KKKKKKKKKKK",
-    "KKK.....KKK",
-    "KKKKKKKKKKK",
+    ".KKKKKKKKK.",
+    "KK.......KK",
+    "KK.KK.KK.KK",
+    "KK.......KK",
+    "KK..KKK..KK",
+    ".KKKKKKKKK.",
+    "..K.....K..",
 ]
-COLORS = {"K": INK, "S": SKIN, "R": RED, "W": "#FFFFFF", "O": ORANGE}
+
+# Commands the header's prompt cycles through, as typed in the run logs (tools/cards.py says where).
+TICKER = ["$ agb xcodebuild build -scheme App", "$ aq hold ios-sim", "$ av end 1211-01"]
 
 
 def text_width(s, block, gap=1):
@@ -112,8 +100,7 @@ def pixel_text(s, x, y, block, fill, gap=1):
     d = []
     cx = x
     for ch in s.upper():
-        glyph = FONT[ch]
-        for r, row in enumerate(glyph):
+        for r, row in enumerate(FONT[ch]):
             for c, v in enumerate(row):
                 if v == "#":
                     d.append(f"M{cx + c * block} {y + r * block}h{block}v{block}h-{block}z")
@@ -121,164 +108,147 @@ def pixel_text(s, x, y, block, fill, gap=1):
     return f'<path fill="{fill}" d="{"".join(d)}"/>', cx - x - gap * block
 
 
-def sprite(grid, x, y, block, extra=""):
-    by_color = {}
+def sprite(grid, x, y, b, colors, outline=None):
+    """Pixel sprite, one path per colour; an optional one-block outline around the silhouette."""
+    pts = {}
+    filled = {(r, c) for r, row in enumerate(grid) for c, v in enumerate(row) if v in colors}
+    if outline:
+        ring = {(r + dr, c + dc) for r, c in filled for dr in (-1, 0, 1) for dc in (-1, 0, 1)} - filled
+        pts[outline] = sorted(ring)
     for r, row in enumerate(grid):
         for c, v in enumerate(row):
-            if v in COLORS:
-                by_color.setdefault(v, []).append(f"M{x + c * block} {y + r * block}h{block}v{block}h-{block}z")
-    return "".join(f'<path fill="{COLORS[k]}" d="{"".join(v)}"{extra}/>' for k, v in by_color.items())
+            if v in colors:
+                pts.setdefault(colors[v], []).append((r, c))
+    return "".join(
+        f'<path fill="{col}" d="{"".join(f"M{x + c * b} {y + r * b}h{b}v{b}h-{b}z" for r, c in p)}"/>'
+        for col, p in pts.items()
+    )
 
 
-def svg(w, h, body, title):
+def blink(content, base, values, key_times, dur):
+    """Wrap content in a group whose opacity steps through values; base is the still frame."""
+    return (f'<g opacity="{base}">{content}<animate attributeName="opacity" values="{values}" '
+            f'keyTimes="{key_times}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/></g>')
+
+
+def card_svg(w, h, body, t, title):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" '
-        f'aria-label="{html.escape(title)}"><title>{html.escape(title)}</title>{body}</svg>\n'
+        f'aria-label="{html.escape(title)}"><title>{html.escape(title)}</title>'
+        f'<rect width="{w}" height="{h}" fill="{t["page"]}"/>'
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{t["bg"]}" stroke="{t["border"]}" '
+        f'stroke-width="2"/>{body}</svg>\n'
     )
 
 
-def header():
-    W, H = 1200, 440
-    b = [f'<rect width="{W}" height="{H}" fill="{ORANGE}"/>']
-    # me, big, bottom-left
-    b.append(sprite(ME, 48, 92, 14))
-    b.append(pixel_text("me", 128, 312, 5, INK)[0])
-    # six agents, lighting up in turn (base: all ink, so a still frame is whole)
-    for i in range(6):
+def me_colors(t):
+    return {"K": t["ink"], "S": t["skin"], "R": t["acc"], "W": t["glint"]}
+
+
+def header(t):
+    W, H, dur, n = 1200, 400, 7.2, 6
+    b = [sprite(ME, 72, 64, 13, me_colors(t), t["outline"])]
+    for i in range(n):
         col, row = i % 3, i // 3
-        x, y = 300 + col * 102, 96 + row * 104
-        b.append(sprite(ROBOT, x, y, 8))
-        begin = i * 0.6
-        b.append(
-            f'<g fill="{PAPER}" opacity="0"><rect x="{x + 24}" y="{y + 32}" width="16" height="16"/>'
-            f'<rect x="{x + 48}" y="{y + 32}" width="16" height="16"/>'
-            f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.12;0.14;1" dur="7.2s" '
-            f'begin="{begin}s" repeatCount="indefinite"/></g>'
-        )
-    b.append(pixel_text("my team", 378, 312, 5, INK)[0])
-    # the claim, right-aligned like the X banner
+        x, y = 360 + col * 100, 78 + row * 96
+        b.append(sprite(ROBOT, x, y, 7, {"K": t["dim"]}))
+        # the agent at work lights up in turn; in the still frame the third one is lit
+        lit = sprite(ROBOT, x, y, 7, {"K": t["acc"]})
+        if i == 0:
+            b.append(blink(lit, 0, "1;0", f"0;{1 / n:.4f}", dur))
+        else:
+            b.append(blink(lit, 1 if i == 2 else 0, "0;1;0", f"0;{i / n:.4f};{(i + 1) / n:.4f}", dur))
     for k, line in enumerate(["1 HUMAN.", "6 AGENTS.", "0 MEETINGS."]):
-        w = text_width(line, 8)
-        b.append(pixel_text(line, W - 48 - w, 76 + k * 88, 8, INK)[0])
-    # ticker: the three commands, one at a time (base: the first one shows)
-    ticker = [
-        "$ agb xcodebuild build -scheme App",
-        "$ aq hold ios-sim",
-        "$ av end 1211-01",
-    ]
-    b.append(f'<rect x="0" y="360" width="{W}" height="80" fill="{INK}"/>')
-    n = len(ticker)
-    for i, t in enumerate(ticker):
-        base = "1" if i == 0 else "0"
-        a, z = i / n, (i + 1) / n
-        vals = ";".join(["1" if (j == i) else "0" for j in range(n)] + ["1" if i == 0 else "0"])
-        kt = ";".join(f"{j / n:.4f}" for j in range(n)) + ";1"
-        b.append(
-            f'<text x="48" y="414" font-family="{MONO}" font-size="40" fill="{PAPER}" opacity="{base}">'
-            f'{html.escape(t)}<animate attributeName="opacity" values="{vals}" keyTimes="{kt}" '
-            f'calcMode="discrete" dur="7.2s" repeatCount="indefinite"/></text>'
-        )
-    b.append(
-        f'<rect x="1120" y="384" width="24" height="40" fill="{ORANGE}">'
-        f'<animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" calcMode="discrete" dur="1s" '
-        f'repeatCount="indefinite"/></rect>'
+        w = text_width(line, 7)
+        b.append(pixel_text(line, W - 72 - w, 70 + k * 78, 7, t["acc"] if k == 1 else t["fg"])[0])
+    b.append(f'<path d="M2 318H{W - 2}V384a14 14 0 0 1-14 14H16a14 14 0 0 1-14-14z" fill="{t["bar"]}"/>')
+    b.append(f'<text x="72" y="370" font-family="{MONO}" font-size="34" fill="{t["acc"]}">$</text>')
+    m = len(TICKER)
+    for i, cmd in enumerate(TICKER):
+        txt = (f'<text x="110" y="370" font-family="{MONO}" font-size="34" fill="{t["fg"]}">'
+               f'{html.escape(cmd[2:])}</text>')
+        if i == 0:
+            b.append(blink(txt, 1, "1;0", f"0;{1 / m:.4f}", dur))
+        else:
+            b.append(blink(txt, 0, "0;1;0", f"0;{i / m:.4f};{min(1, (i + 1) / m):.4f}", dur))
+    return card_svg(W, H, "".join(b), t, "1 human. 6 agents. 0 meetings.")
+
+
+def section(t, label):
+    W, H = 800, 44
+    p, w = pixel_text(label, 0, 12, 3, t["fg"])
+    body = (
+        f'<rect width="{W}" height="{H}" fill="{t["page"]}"/>'
+        f'<rect x="0" y="16" width="12" height="12" fill="{t["acc"]}"/><g transform="translate(24 0)">{p}</g>'
+        f'<rect x="{24 + w + 20}" y="21" width="{W - 44 - w}" height="2" fill="{t["border"]}"/>'
     )
-    return svg(W, H, "".join(b), "1 human. 6 agents. 0 meetings. — Tao Xia")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" '
+            f'aria-label="{label}"><title>{label}</title>{body}</svg>\n')
 
 
-def section(label):
-    W, H = 800, 76
-    b = [f'<rect width="{W}" height="{H}" fill="{INK}"/>']
-    b.append(sprite(ROBOT, 20, 18, 6).replace(INK, ORANGE))
-    p, _ = pixel_text(label, 96, 17, 6, ORANGE)
-    b.append(p)
-    b.append(f'<rect x="{W - 44}" y="30" width="24" height="18" fill="{ORANGE}"/>')
-    return svg(W, H, "".join(b), label)
+def card(t, name, c):
+    W, H = 400, 300
+    p, _ = pixel_text(name.upper(), 0, 28, 3, t["fg"])
+    b = [f'<rect x="28" y="30" width="10" height="17" fill="{t["acc"]}"/><g transform="translate(48 0)">{p}</g>']
+    for i, (txt, kind) in enumerate(c["lines"]):
+        col = t["acc"] if kind == "cmd" else t["sub"]
+        b.append(f'<text x="28" y="{100 + i * 30}" font-family="{MONO}" font-size="19" fill="{col}">'
+                 f'{html.escape(txt)}</text>')
+    b.append(f'<text x="28" y="234" font-family="{MONO}" font-size="30" font-weight="700" fill="{t["fg"]}">'
+             f'{html.escape(c["metric"])}</text>')
+    b.append(f'<text x="28" y="268" font-family="{MONO}" font-size="16" fill="{t["sub"]}">'
+             f'{html.escape(c["caption"])}</text>')
+    return card_svg(W, H, "".join(b), t, f"{name}: {c['metric']}")
 
 
-def replay(name, lines, dur=12.0):
-    """A terminal window replaying real output. Each entry: (text, kind) kind in cmd|out|ok|warn."""
-    W = 800
-    top, lh = 76, 40
-    H = top + 24 + lh * len(lines) + 44
-    b = [f'<rect width="{W}" height="{H}" fill="{INK}"/>']
-    b.append(f'<rect width="{W}" height="56" fill="#1E1E1E"/>')
-    for i, c in enumerate(["#FF5F57", "#FEBC2E", "#28C840"]):
-        b.append(f'<rect x="{22 + i * 26}" y="20" width="16" height="16" fill="{c}"/>')
-    p, w = pixel_text(name, 0, 14, 4, ORANGE)
-    b.append(f'<g transform="translate({(W - w) / 2:.0f} 0)">{p}</g>')
-    colors = {"cmd": ORANGE, "out": PAPER, "ok": GREEN, "warn": "#F0B429", "dim": DIM}
-    n = len(lines)
-    step = 0.3 / n  # lines arrive over the first 30% of the loop, then hold
-    for i, (t, kind) in enumerate(lines):
-        y = top + 24 + lh * i + 28
-        at = i * step
-        b.append(
-            f'<text x="24" y="{y}" font-family="{MONO}" font-size="28" fill="{colors[kind]}" '
-            f'xml:space="preserve">{html.escape(t)}'
-            f'<animate attributeName="opacity" values="0;1;1" keyTimes="0;{at:.4f};1" calcMode="discrete" '
-            f'dur="{dur}s" repeatCount="indefinite"/></text>'
-        )
-    b.append(
-        f'<text x="{W - 24}" y="{H - 14}" text-anchor="end" font-family="{MONO}" font-size="16" '
-        f'fill="{DIM}">replayed from a real run</text>'
-    )
-    return svg(W, H, "".join(b), f"{name}: replay of a real run")
-
-
-def footer():
+def footer(t):
     W, H = 800, 120
-    b = [f'<rect width="{W}" height="{H}" fill="{ORANGE}"/>']
-    b.append(sprite(ME, 24, 12, 6))
+    b = [sprite(ME, 28, 14, 6, me_colors(t), t["outline"])]
     for i in range(6):
-        x = 150 + i * 52
-        b.append(sprite(ROBOT, x, 44, 4))
-        b.append(
-            f'<g fill="{PAPER}" opacity="0"><rect x="{x + 12}" y="60" width="8" height="8"/>'
-            f'<rect x="{x + 24}" y="60" width="8" height="8"/>'
-            f'<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.05;0.15;1" dur="6s" '
-            f'begin="{i * 0.5}s" repeatCount="indefinite"/></g>'
-        )
-    p, w = pixel_text("SHIP IT.", 0, 40, 6, INK)
-    b.append(f'<g transform="translate({W - 28 - w} 0)">{p}</g>')
-    return svg(W, H, "".join(b), "Ship it.")
+        b.append(sprite(ROBOT, 160 + i * 52, 42, 4, {"K": t["acc"] if i == 5 else t["dim"]}))
+    p, w = pixel_text("SHIP IT.", 0, 39, 6, t["fg"])
+    b.append(f'<g transform="translate({W - 36 - w} 0)">{p}</g>')
+    return card_svg(W, H, "".join(b), t, "Ship it.")
 
 
-def avatar_svg():
-    """The GitHub avatar: same character, different scene — at the keyboard, the team behind."""
+def avatar_png(path):
+    """GitHub avatar: the same character at the keyboard, the team behind, on the dark card grey."""
+    import cairosvg
+
+    t = THEMES["dark"]
     W = 460
-    b = [f'<rect width="{W}" height="{W}" fill="{ORANGE}"/>']
-    for i, x in enumerate([40, 176, 312]):
-        b.append(sprite(ROBOT, x, 40, 12))
-    b.append(sprite(ME, 118, 150, 14))
-    b.append(f'<rect x="60" y="384" width="340" height="40" fill="{INK}"/>')
-    for k in range(10):
-        b.append(f'<rect x="{74 + k * 32}" y="394" width="22" height="8" fill="{PAPER}"/>')
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {W}" width="{W}" height="{W}">{"".join(b)}</svg>'
+    b = [f'<rect width="{W}" height="{W}" fill="{t["bg"]}"/>']
+    for i, x in enumerate([62, 191, 320]):
+        b.append(sprite(ROBOT, x, 52, 7, {"K": t["acc"] if i == 1 else t["dim"]}))
+    b.append(sprite(ME, 118, 150, 14, me_colors(t), t["outline"]))
+    b.append(f'<rect x="80" y="380" width="300" height="36" fill="{t["border"]}"/>')
+    for k in range(9):
+        b.append(f'<rect x="{94 + k * 32}" y="392" width="20" height="8" fill="{t["sub"]}"/>')
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {W}" width="{W}" height="{W}">{"".join(b)}</svg>'
+    cairosvg.svg2png(bytestring=svg.encode(), write_to=str(path))
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
-    files = {
-        "header.svg": header(),
-        "upstream.svg": section("UPSTREAM"),
-        "built.svg": section("BUILT"),
-        "more.svg": section("MORE"),
-        "footer.svg": footer(),
-    }
-    from replays import REPLAY_LINES  # noqa: E402  (tools/replays.py: the lines, copied from the logs)
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    from cards import CARDS
 
-    for name, lines in REPLAY_LINES.items():
-        files[f"replay-{name}.svg"] = replay(name, lines)
-    for f, s in files.items():
-        (OUT / f).write_text(s)
+    written = []
+    for name, t in THEMES.items():
+        d = OUT / name
+        d.mkdir(parents=True, exist_ok=True)
+        files = {"header.svg": header(t), "footer.svg": footer(t)}
+        for s in ["UPSTREAM", "BUILT", "MORE"]:
+            files[f"{s.lower()}.svg"] = section(t, s)
+        for proj, c in CARDS.items():
+            files[f"card-{proj}.svg"] = card(t, proj, c)
+        for f, s in files.items():
+            (d / f).write_text(s)
+            written.append(f"{name}/{f}")
     if "--avatar" in sys.argv:
-        import cairosvg
-
-        cairosvg.svg2png(bytestring=avatar_svg().encode(), write_to=str(OUT / "avatar.png"))
-    print("\n".join(sorted(files)))
+        avatar_png(OUT / "avatar.png")
+        written.append("avatar.png")
+    print("\n".join(written))
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(pathlib.Path(__file__).parent))
     main()

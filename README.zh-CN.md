@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="1 个人，6 个 agent，0 个会" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/header.svg" /><img src="./assets/light/header.svg" width="100%" alt="1 个人，6 个 agent，0 个会" /></picture>
 
 ### Tao Xia（夏天的爱人）
 
@@ -14,7 +14,7 @@
 
 <br/>
 
-<img src="./assets/upstream.svg" width="100%" alt="上游贡献" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/upstream.svg" /><img src="./assets/light/upstream.svg" width="100%" alt="上游贡献" /></picture>
 
 合入我依赖的上游项目：
 
@@ -25,25 +25,19 @@
 
 <br/>
 
-<img src="./assets/built.svg" width="100%" alt="作品" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/built.svg" /><img src="./assets/light/built.svg" width="100%" alt="作品" /></picture>
 
 编译、排队、验证：让 AI agent 把一个 iOS App 从编译走到验证结果的三件工具。
 
-**[agent-build](https://github.com/xiatiandeairen/agent-build)** · Rust：多个 agent 在多个 worktree 里干活时的快速 Xcode 和 Cargo 编译，每个项目一个构建槽，缓存不丢。
+<p align="center"><a href="https://github.com/xiatiandeairen/agent-build"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-agent-build.svg" /><img src="./assets/light/card-agent-build.svg" width="32%" alt="agent-build" /></picture></a> <a href="https://github.com/xiatiandeairen/agent-quay"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-agent-quay.svg" /><img src="./assets/light/card-agent-quay.svg" width="32%" alt="agent-quay" /></picture></a> <a href="https://github.com/xiatiandeairen/agent-verify"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/card-agent-verify.svg" /><img src="./assets/light/card-agent-verify.svg" width="32%" alt="agent-verify" /></picture></a></p>
 
-<a href="https://github.com/xiatiandeairen/agent-build"><img src="./assets/replay-agent-build.svg" width="100%" alt="agent-build 真实运行回放" /></a>
-
-**[agent-quay](https://github.com/xiatiandeairen/agent-quay)** · Rust：本机的排队和设备出借，重命令轮流跑，模拟器、真机和测试账号一次只借给一个 agent。
-
-<a href="https://github.com/xiatiandeairen/agent-quay"><img src="./assets/replay-agent-quay.svg" width="100%" alt="agent-quay 真实运行回放" /></a>
-
-**[agent-verify](https://github.com/xiatiandeairen/agent-verify)** · Rust：项目要守的规则各配一个检查，agent 逐条执行，`av` 命令登记每个结果和证据，经独立审视后出报告。
-
-<a href="https://github.com/xiatiandeairen/agent-verify"><img src="./assets/replay-agent-verify.svg" width="100%" alt="agent-verify 真实运行回放" /></a>
+- **[agent-build](https://github.com/xiatiandeairen/agent-build)** · Rust：多个 agent 在多个 worktree 里干活时的快速 Xcode 和 Cargo 编译，每个项目一个构建槽，缓存不丢。
+- **[agent-quay](https://github.com/xiatiandeairen/agent-quay)** · Rust：本机的排队和设备出借，重命令轮流跑，模拟器、真机和测试账号一次只借给一个 agent。
+- **[agent-verify](https://github.com/xiatiandeairen/agent-verify)** · Rust：项目要守的规则各配一个检查，agent 逐条执行，`av` 命令登记每个结果和证据，经独立审视后出报告。
 
 <br/>
 
-<img src="./assets/more.svg" width="100%" alt="更多" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/more.svg" /><img src="./assets/light/more.svg" width="100%" alt="更多" /></picture>
 
 - [demo-reel](https://github.com/xiatiandeairen/demo-reel): 一段短剧本，从真实运行录出产品演示：X 和 YouTube 用的 MP4，README 用的 GIF
 - [repo-kit](https://github.com/xiatiandeairen/repo-kit): 代码之外的 GitHub 工作：给上游提 issue 和 PR、跟进未结事项、仓库门面审计
@@ -53,7 +47,7 @@
 
 <br/>
 
-<img src="./assets/footer.svg" width="100%" alt="Ship it." />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/footer.svg" /><img src="./assets/light/footer.svg" width="100%" alt="Ship it." /></picture>
 
 <div align="center">
 
