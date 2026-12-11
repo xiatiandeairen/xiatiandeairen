@@ -19,16 +19,15 @@
 
 #   ✗ Build AI models    ✗ Write prompts    ✗ Fine-tune LLMs
 
-  I build the missing infrastructure between AI models
-  and real-world tasks. The layer underneath —
+  I build what lets many AI agents develop real apps
+  in parallel on one Mac — and the skills I use with them.
 
-    execution engines:      "run structured tasks, not vibes"
-    persistent memory:      "agents that remember across sessions"
-    structured debugging:   "diagnose, not guess"
-    system awareness:       "know when to build, when to back off"
+    take turns:   "builds queue, devices go to one agent at a time"
+    stay warm:    "one build slot per project, caches survive worktrees"
+    prove it:     "rules become checks, every run leaves evidence"
 
-  Background: "OS kernels in Rust · cross-platform apps · dev tools"
-  Focus:      "AI agent infrastructure"
+  Background: "iOS & mobile architecture · OS kernels in Rust · dev tools"
+  Focus:      "parallel agent development"
 
 # ╚════════════════════════════════════════════════════════════════════╝
 ```
@@ -40,16 +39,23 @@
 <table>
 <thead><tr><th width="80"></th><th width="200">Project</th><th>What & Why</th><th width="90"></th></tr></thead>
 <tbody>
-<!-- ./frontier — AI Agent Infrastructure -->
-<tr><td colspan="4"><img src="./badges/frontier.svg" /></td></tr>
-<tr><td><img src="https://img.shields.io/badge/Agent-6e40c9?style=flat-square&logo=probot&logoColor=white" /></td><td>agent-verify</td><td>Requirements → a few precise cases → unit / integration / UI verification with reports <br/> <img src="https://img.shields.io/badge/cases.md-1a5276?style=flat-square" /> <img src="https://img.shields.io/badge/3_layers-1a5276?style=flat-square" /> <img src="https://img.shields.io/badge/iOS·Android·macOS·Web-1a5276?style=flat-square" /></td><td><img src="https://img.shields.io/badge/◇_private-8b949e?style=flat-square&logoColor=white" /></td></tr>
-<tr><td><img src="https://img.shields.io/badge/Rust-dea584?style=flat-square&logo=rust&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/agent-build">agent-build</a></td><td>Fast Xcode &amp; Cargo builds when many agents work in many worktrees — one build slot, warm caches <br/> <img src="https://img.shields.io/badge/xcodebuild-1a4731?style=flat-square" /> <img src="https://img.shields.io/badge/cargo-1a4731?style=flat-square" /> <img src="https://img.shields.io/badge/compilation_cache-1a4731?style=flat-square" /></td><td><img src="https://img.shields.io/badge/▲_active-238636?style=flat-square&logoColor=white" /></td></tr>
-<tr><td><img src="https://img.shields.io/badge/Rust-dea584?style=flat-square&logo=rust&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/agent-quay">agent-quay</a></td><td>Local queue &amp; device lender for parallel agent sessions — builds take turns, simulators and test accounts go to one agent at a time <br/> <img src="https://img.shields.io/badge/CLI-6e2c00?style=flat-square" /> <img src="https://img.shields.io/badge/Homebrew-6e2c00?style=flat-square" /> <img src="https://img.shields.io/badge/Claude_Code_plugin-6e2c00?style=flat-square" /></td><td><img src="https://img.shields.io/badge/v0.6.0-58a6ff?style=flat-square" /></td></tr>
-<!-- ./craft — Systems & Tooling -->
-<tr><td colspan="4"><img src="./badges/craft.svg" /></td></tr>
-<tr><td><img src="https://img.shields.io/badge/Skill-6e40c9?style=flat-square&logo=probot&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/demo-reel">demo-reel</a></td><td>A short script → product demos recorded from real runs: MP4 for X &amp; YouTube, GIF for READMEs — camera follows the action, waits cut, every step captioned <br/> <img src="https://img.shields.io/badge/CLI·iOS·Android·Web·Mac-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/auto_camera-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/privacy_OCR_check-1a3a2a?style=flat-square" /></td><td><img src="https://img.shields.io/badge/▲_active-238636?style=flat-square&logoColor=white" /></td></tr>
-<tr><td><img src="https://img.shields.io/badge/Shell-89e051?style=flat-square&logo=gnubash&logoColor=white" /></td><td>dotfiles</td><td>Reproducible dev environment — GNU Stow managed setup with bootstrap/doctor workflow and shared rules for Claude/Codex <br/> <img src="https://img.shields.io/badge/Stow-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/Neovim-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/AI--workflow-1a3a2a?style=flat-square" /></td><td><img src="https://img.shields.io/badge/◇_private-8b949e?style=flat-square&logoColor=white" /></td></tr>
-<tr><td><img src="https://img.shields.io/badge/Skill-6e40c9?style=flat-square&logo=probot&logoColor=white" /></td><td>x-post</td><td>Write X posts that sound human — patterns learned from real high-performing samples, refined by your own results <br/> <img src="https://img.shields.io/badge/sample_library-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/voice_profiles-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/feedback_loop-1a3a2a?style=flat-square" /></td><td><img src="https://img.shields.io/badge/◇_private-8b949e?style=flat-square&logoColor=white" /></td></tr>
+<!-- ./parallel — many agents on one Mac -->
+<tr><td colspan="4"><img src="./badges/parallel.svg" /></td></tr>
+<tr><td><img src="https://img.shields.io/badge/Rust-dea584?style=flat-square&logo=rust&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/agent-quay">agent-quay</a></td><td>Local queue &amp; device lender for parallel agent sessions — builds take turns, simulators, real devices and test accounts go to one agent at a time <br/> <img src="https://img.shields.io/badge/CLI-6e2c00?style=flat-square" /> <img src="https://img.shields.io/badge/Homebrew-6e2c00?style=flat-square" /> <img src="https://img.shields.io/badge/Claude_Code_plugin-6e2c00?style=flat-square" /></td><td><img src="https://img.shields.io/badge/v0.6.0-58a6ff?style=flat-square" /></td></tr>
+<tr><td><img src="https://img.shields.io/badge/Rust-dea584?style=flat-square&logo=rust&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/agent-build">agent-build</a></td><td>Fast Xcode &amp; Cargo builds when many agents work in many worktrees — one build slot per project, warm caches <br/> <img src="https://img.shields.io/badge/xcodebuild-1a4731?style=flat-square" /> <img src="https://img.shields.io/badge/cargo-1a4731?style=flat-square" /> <img src="https://img.shields.io/badge/compilation_cache-1a4731?style=flat-square" /></td><td><img src="https://img.shields.io/badge/▲_active-238636?style=flat-square&logoColor=white" /></td></tr>
+<tr><td><img src="https://img.shields.io/badge/Rust-dea584?style=flat-square&logo=rust&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/agent-verify">agent-verify</a></td><td>Rules a project must keep, each with its check — agents run them, the <code>av</code> CLI records every result and its evidence, an independent review signs off <br/> <img src="https://img.shields.io/badge/rule_dataset-1a5276?style=flat-square" /> <img src="https://img.shields.io/badge/run_ledger-1a5276?style=flat-square" /> <img src="https://img.shields.io/badge/iOS·Android·macOS·Web-1a5276?style=flat-square" /></td><td><img src="https://img.shields.io/badge/◐_redesign-d29922?style=flat-square&logoColor=white" /></td></tr>
+<!-- ./workflow — how I work with agents -->
+<tr><td colspan="4"><img src="./badges/workflow.svg" /></td></tr>
+<tr><td><img src="https://img.shields.io/badge/Shell-89e051?style=flat-square&logo=gnubash&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/dotfiles-public">dotfiles-public</a></td><td>My dev environment — GNU Stow packages plus the rules, skills and hooks I give Claude Code and Codex <br/> <img src="https://img.shields.io/badge/Stow-1a3a5a?style=flat-square" /> <img src="https://img.shields.io/badge/agent_rules-1a3a5a?style=flat-square" /> <img src="https://img.shields.io/badge/hooks-1a3a5a?style=flat-square" /></td><td><img src="https://img.shields.io/badge/◇_snapshot-8b949e?style=flat-square&logoColor=white" /></td></tr>
+<tr><td><img src="https://img.shields.io/badge/Skill-6e40c9?style=flat-square&logo=probot&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/jot-down">jot-down</a></td><td>Personal knowledge base — notes as Markdown in git, one place per fact, work notes never leave the machine <br/> <img src="https://img.shields.io/badge/Markdown-1a3a5a?style=flat-square" /> <img src="https://img.shields.io/badge/git-1a3a5a?style=flat-square" /> <img src="https://img.shields.io/badge/two_libraries-1a3a5a?style=flat-square" /></td><td><img src="https://img.shields.io/badge/▲_active-238636?style=flat-square&logoColor=white" /></td></tr>
+<tr><td><img src="https://img.shields.io/badge/Skill-6e40c9?style=flat-square&logo=probot&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/repo-kit">repo-kit</a></td><td>GitHub work outside code — upstream issues &amp; PRs written to each project’s rules, open-item follow-up, repo storefront audit <br/> <img src="https://img.shields.io/badge/issues·PRs-1a3a5a?style=flat-square" /> <img src="https://img.shields.io/badge/follow--up-1a3a5a?style=flat-square" /> <img src="https://img.shields.io/badge/audit-1a3a5a?style=flat-square" /></td><td><img src="https://img.shields.io/badge/▲_active-238636?style=flat-square&logoColor=white" /></td></tr>
+<tr><td><img src="https://img.shields.io/badge/Skill-6e40c9?style=flat-square&logo=probot&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/demo-reel">demo-reel</a></td><td>A short script → product demos recorded from real runs: MP4 for X &amp; YouTube, GIF for READMEs <br/> <img src="https://img.shields.io/badge/CLI·iOS·Android·Web·Mac-1a3a5a?style=flat-square" /> <img src="https://img.shields.io/badge/auto_camera-1a3a5a?style=flat-square" /> <img src="https://img.shields.io/badge/privacy_OCR_check-1a3a5a?style=flat-square" /></td><td><img src="https://img.shields.io/badge/▲_active-238636?style=flat-square&logoColor=white" /></td></tr>
+<!-- ./personal — skills for daily life -->
+<tr><td colspan="4"><img src="./badges/personal.svg" /></td></tr>
+<tr><td><img src="https://img.shields.io/badge/Skill-6e40c9?style=flat-square&logo=probot&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/go-native">go-native</a></td><td>English coach — a 15–20 minute lesson a day, corrections on real work English, progress tracked <br/> <img src="https://img.shields.io/badge/daily_lesson-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/CEFR-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/progress_log-1a3a2a?style=flat-square" /></td><td><img src="https://img.shields.io/badge/▲_active-238636?style=flat-square&logoColor=white" /></td></tr>
+<tr><td><img src="https://img.shields.io/badge/Skill-6e40c9?style=flat-square&logo=probot&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/stand-out">stand-out</a></td><td>Career positioning — project deep-dives, bilingual resumes, blind review before anything ships <br/> <img src="https://img.shields.io/badge/market_bar-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/zh·en_resume-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/blind_review-1a3a2a?style=flat-square" /></td><td><img src="https://img.shields.io/badge/▲_active-238636?style=flat-square&logoColor=white" /></td></tr>
+<tr><td><img src="https://img.shields.io/badge/Skill-6e40c9?style=flat-square&logo=probot&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/trip-card">trip-card</a></td><td>Trip planning from “I have these days off” to departure — one shareable trip board, daily sheets, a carry page <br/> <img src="https://img.shields.io/badge/trip_board-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/bookings·money-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/daily_sheets-1a3a2a?style=flat-square" /></td><td><img src="https://img.shields.io/badge/▲_active-238636?style=flat-square&logoColor=white" /></td></tr>
+<tr><td><img src="https://img.shields.io/badge/Skill-6e40c9?style=flat-square&logo=probot&logoColor=white" /></td><td><a href="https://github.com/xiatiandeairen/social-post">social-post</a></td><td>Posts for X and Reddit that sound like you — learned from real high-performing samples and your own results <br/> <img src="https://img.shields.io/badge/X-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/Reddit-1a3a2a?style=flat-square" /> <img src="https://img.shields.io/badge/feedback_loop-1a3a2a?style=flat-square" /></td><td><img src="https://img.shields.io/badge/▲_active-238636?style=flat-square&logoColor=white" /></td></tr>
 </tbody>
 </table>
 
@@ -101,7 +107,7 @@
   ├── 一台 Mac 上多个 agent 并行，瓶颈从模型变成了机器
   ├── agent-quay:   编译排队，模拟器/真机/测试账号按需借还
   ├── agent-build:  多 worktree 共用构建槽，增量和编译缓存不丢
-  └── agent-verify: 需求 → 少而准的用例 → 三层验证与报告
+  └── agent-verify: 规则落成检查，每次执行都留下证据
 
       "每一层都是上一层的地基。"
 ```
