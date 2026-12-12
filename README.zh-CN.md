@@ -6,7 +6,7 @@
 
 前 TikTok。iOS、Rust、agent。在做 agent-build / agent-quay / agent-verify。
 
-[邮箱](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/%E6%B6%9B-%E5%A4%8F-520559390/) · [掘金](https://juejin.cn/user/1478207347111613) · 迪拜 · [English](./README.md)
+[邮箱](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/theo-xia/) · [掘金](https://juejin.cn/user/1478207347111613) · 迪拜 · [English](./README.md)
 
 </div>
 
@@ -49,6 +49,6 @@
 
 <div align="center">
 
-[邮箱](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/%E6%B6%9B-%E5%A4%8F-520559390/) · [掘金](https://juejin.cn/user/1478207347111613)
+[邮箱](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/theo-xia/) · [掘金](https://juejin.cn/user/1478207347111613)
 
 </div>

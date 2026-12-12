@@ -6,7 +6,7 @@
 
 Ex-TikTok. iOS, Rust, agents. Making agent-build, agent-quay, agent-verify.
 
-[Email](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/%E6%B6%9B-%E5%A4%8F-520559390/) · [掘金](https://juejin.cn/user/1478207347111613) · Dubai · [中文](./README.zh-CN.md)
+[Email](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/theo-xia/) · [掘金](https://juejin.cn/user/1478207347111613) · Dubai · [中文](./README.zh-CN.md)
 
 </div>
 
@@ -49,6 +49,6 @@ Build, queue, verify: three tools that let AI agents take an iOS app from compil
 
 <div align="center">
 
-[Email](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/%E6%B6%9B-%E5%A4%8F-520559390/) · [掘金](https://juejin.cn/user/1478207347111613)
+[Email](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/theo-xia/) · [掘金](https://juejin.cn/user/1478207347111613)
 
 </div>
