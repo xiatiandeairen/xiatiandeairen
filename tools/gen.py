@@ -228,6 +228,35 @@ def avatar_png(path):
     cairosvg.svg2png(bytestring=svg.encode(), write_to=str(path))
 
 
+def banner_png(path):
+    """LinkedIn banner (1584x396): the header's claim and team on the dark card grey.
+
+    LinkedIn's photo covers the lower-left on desktop, so content stays right of x=520.
+    cairosvg can't resolve ui-monospace, so the command line names Menlo directly.
+    """
+    import cairosvg
+
+    t, W, H, mono = THEMES["dark"], 1584, 396, "Menlo"
+    b = [f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>']
+    b += [f'<rect x="{x}" y="{y}" width="3" height="3" fill="{t["border"]}"/>'
+          for y in range(18, H, 36) for x in range(18, W, 36)]
+    for i in range(6):
+        b.append(sprite(ROBOT, 560 + i * 86, 70, 6, {"K": t["acc"] if i == 2 else t["dim"]}))
+    for k, line in enumerate(["1 HUMAN.", "6 AGENTS.", "0 MEETINGS."]):
+        w = text_width(line, 6)
+        b.append(pixel_text(line, W - 80 - w, 60 + k * 66, 6, t["acc"] if k == 1 else t["fg"])[0])
+    b.append(f'<rect x="560" y="290" width="{W - 640}" height="56" rx="8" fill="{t["page"]}" '
+             f'stroke="{t["border"]}" stroke-width="2"/>')
+    b.append(f'<text x="584" y="328" font-family="{mono}" font-size="26" fill="{t["acc"]}">$</text>')
+    b.append(f'<text x="614" y="328" font-family="{mono}" font-size="26" fill="{t["fg"]}">'
+             f'{html.escape(TICKER[0][2:])}</text>')
+    # 2.2s: warm build in a fresh worktree, from the agb run log (tools/cards.py)
+    b.append(f'<text x="{W - 104}" y="328" font-family="{mono}" font-size="26" fill="{t["sub"]}" '
+             f'text-anchor="end">2.2s</text>')
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{"".join(b)}</svg>'
+    cairosvg.svg2png(bytestring=svg.encode(), write_to=str(path))
+
+
 def main():
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     from cards import CARDS
@@ -247,6 +276,9 @@ def main():
     if "--avatar" in sys.argv:
         avatar_png(OUT / "avatar.png")
         written.append("avatar.png")
+    if "--banner" in sys.argv:
+        banner_png(OUT / "linkedin-banner.png")
+        written.append("linkedin-banner.png")
     print("\n".join(written))
 
 
