@@ -2,13 +2,11 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/header.svg" /><img src="./assets/light/header.svg" width="100%" alt="1 human. 6 agents. 0 meetings." /></picture>
 
-### Tao Xia
+### Theo Xia
 
-**Client infrastructure engineer · ex-TikTok · rebuilt an IM SDK in Rust (offline sync, E2EE) · creator of agent-build, agent-quay, agent-verify**
+iOS, Rust, agents. Making agent-build, agent-quay, agent-verify.
 
-I run six coding agents in parallel on one Mac, and build the tools that keep them from stepping on each other.
-
-[Email](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · Dubai · [中文](./README.zh-CN.md)
+[Email](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/%E6%B6%9B-%E5%A4%8F-520559390/) · [掘金](https://juejin.cn/user/1478207347111613) · Dubai · [中文](./README.zh-CN.md)
 
 </div>
 
@@ -51,6 +49,6 @@ Build, queue, verify: three tools that let AI agents take an iOS app from compil
 
 <div align="center">
 
-[Email](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350)
+[Email](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/%E6%B6%9B-%E5%A4%8F-520559390/) · [掘金](https://juejin.cn/user/1478207347111613)
 
 </div>

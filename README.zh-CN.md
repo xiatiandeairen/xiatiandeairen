@@ -2,13 +2,11 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/header.svg" /><img src="./assets/light/header.svg" width="100%" alt="1 个人，6 个 agent，0 个会" /></picture>
 
-### Tao Xia（夏天的爱人）
+### Theo Xia（夏天的爱人）
 
-**客户端基础架构工程师 · 前 TikTok · 重构 IM SDK（Rust、离线同步、E2EE） · 开源 agent-build / agent-quay / agent-verify**
+iOS、Rust、agent。在做 agent-build / agent-quay / agent-verify。
 
-我在一台 Mac 上同时带 6 个 coding agent 并行开发，并自己造让它们互不打架的工具。
-
-[邮箱](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · 迪拜 · [English](./README.md)
+[邮箱](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/%E6%B6%9B-%E5%A4%8F-520559390/) · [掘金](https://juejin.cn/user/1478207347111613) · 迪拜 · [English](./README.md)
 
 </div>
 
@@ -51,6 +49,6 @@
 
 <div align="center">
 
-[邮箱](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350)
+[邮箱](mailto:xiatian_672@163.com) · [X](https://x.com/tao56350) · [LinkedIn](https://www.linkedin.com/in/%E6%B6%9B-%E5%A4%8F-520559390/) · [掘金](https://juejin.cn/user/1478207347111613)
 
 </div>
