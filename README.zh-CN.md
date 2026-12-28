@@ -41,7 +41,7 @@
 - [repo-kit](https://github.com/xiatiandeairen/repo-kit): 代码之外的 GitHub 工作：给上游提 issue 和 PR、跟进未结事项、仓库门面审计
 - [knowledge-base](https://github.com/xiatiandeairen/knowledge-base): 个人知识库：笔记是 git 里的 Markdown，一件事只记一处
 - [dotfiles-public](https://github.com/xiatiandeairen/dotfiles-public): 我的开发环境：Stow 包，加上给 Claude Code 和 Codex 的规则、skill 和 hook
-- [resume-kit](https://github.com/xiatiandeairen/resume-kit) · [go-native](https://github.com/xiatiandeairen/go-native) · [trip-card](https://github.com/xiatiandeairen/trip-card) · [social-post](https://github.com/xiatiandeairen/social-post): 生活里的 skill：职业、英语、旅行、发帖
+- [resume-kit](https://github.com/xiatiandeairen/resume-kit) · [go-native](https://github.com/xiatiandeairen/go-native) · [trip-card](https://github.com/xiatiandeairen/trip-card): 生活里的 skill：职业、英语、旅行、发帖
 
 <br/>
 

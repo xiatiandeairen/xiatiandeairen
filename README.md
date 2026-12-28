@@ -41,7 +41,7 @@ Build, queue, verify: three tools that let AI agents take an iOS app from compil
 - [repo-kit](https://github.com/xiatiandeairen/repo-kit) — GitHub work outside code: upstream issues and PRs, open-item follow-up, repo storefront audit
 - [knowledge-base](https://github.com/xiatiandeairen/knowledge-base) — Personal knowledge base: notes as Markdown in git, one place per fact
 - [dotfiles-public](https://github.com/xiatiandeairen/dotfiles-public) — My dev environment: Stow packages plus the rules, skills and hooks I give Claude Code and Codex
-- [resume-kit](https://github.com/xiatiandeairen/resume-kit) · [go-native](https://github.com/xiatiandeairen/go-native) · [trip-card](https://github.com/xiatiandeairen/trip-card) · [social-post](https://github.com/xiatiandeairen/social-post) — Skills for the rest of life: career, English, travel, posts
+- [resume-kit](https://github.com/xiatiandeairen/resume-kit) · [go-native](https://github.com/xiatiandeairen/go-native) · [trip-card](https://github.com/xiatiandeairen/trip-card) — Skills for the rest of life: career, English, travel, posts
 
 <br/>
 
