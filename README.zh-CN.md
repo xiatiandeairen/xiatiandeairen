@@ -37,11 +37,14 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/more.svg" /><img src="./assets/light/more.svg" width="100%" alt="更多" /></picture>
 
-- [demo-reel](https://github.com/xiatiandeairen/demo-reel): 一段短剧本，从真实运行录出产品演示：X 和 YouTube 用的 MP4，README 用的 GIF
-- [repo-kit](https://github.com/xiatiandeairen/repo-kit): 代码之外的 GitHub 工作：给上游提 issue 和 PR、跟进未结事项、仓库门面审计
-- [knowledge-base](https://github.com/xiatiandeairen/knowledge-base): 个人知识库：笔记是 git 里的 Markdown，一件事只记一处
-- [dotfiles-public](https://github.com/xiatiandeairen/dotfiles-public): 我的开发环境：Stow 包，加上给 Claude Code 和 Codex 的规则、skill 和 hook
-- [resume-kit](https://github.com/xiatiandeairen/resume-kit) · [go-native](https://github.com/xiatiandeairen/go-native) · [trip-card](https://github.com/xiatiandeairen/trip-card): 生活里的 skill：职业、英语、旅行、发帖
+- **[agent-deputy](https://github.com/xiatiandeairen/agent-deputy)**：把一个编码任务从摸底做到带证据的交付，影响大的先问你。
+- **[agent-sign](https://github.com/xiatiandeairen/agent-sign)**：每次改动一份记录，动手前你批准，做完对照结果检查。
+- **[agent-context](https://github.com/xiatiandeairen/agent-context)**：维护 agent 做决定前要读的文档：`AGENTS.md`、否掉的方案、别人依赖的接口。
+- **[agent-operate](https://github.com/xiatiandeairen/agent-operate)**：一口气做完一整段界面操作：网页、iPhone 和模拟器、Mac App。
+- **[agent-yield](https://github.com/xiatiandeairen/agent-yield)**：让 agent 和你轮流用同一台 Mac，你一碰它就让出来。
+- **[agent-craft](https://github.com/xiatiandeairen/agent-craft)**：写和改 skill，从一次做砸的会话出发。
+- **[ui-spec](https://github.com/xiatiandeairen/ui-spec)**：说出界面哪里不对劲，从它画的几版里挑，得到可点的原型和规格。
+- **[pass-the-ball](https://github.com/xiatiandeairen/pass-the-ball)**：在共享的 claude.ai 文档里把事项交给同事，轮到你时提醒你。
 
 <br/>
 

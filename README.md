@@ -37,11 +37,14 @@ Build, queue, verify: three tools that let AI agents take an iOS app from compil
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/more.svg" /><img src="./assets/light/more.svg" width="100%" alt="More" /></picture>
 
-- [demo-reel](https://github.com/xiatiandeairen/demo-reel) — A short script → product demos recorded from real runs: MP4 for X and YouTube, GIF for READMEs
-- [repo-kit](https://github.com/xiatiandeairen/repo-kit) — GitHub work outside code: upstream issues and PRs, open-item follow-up, repo storefront audit
-- [knowledge-base](https://github.com/xiatiandeairen/knowledge-base) — Personal knowledge base: notes as Markdown in git, one place per fact
-- [dotfiles-public](https://github.com/xiatiandeairen/dotfiles-public) — My dev environment: Stow packages plus the rules, skills and hooks I give Claude Code and Codex
-- [resume-kit](https://github.com/xiatiandeairen/resume-kit) · [go-native](https://github.com/xiatiandeairen/go-native) · [trip-card](https://github.com/xiatiandeairen/trip-card) — Skills for the rest of life: career, English, travel, posts
+- **[agent-deputy](https://github.com/xiatiandeairen/agent-deputy)** — takes a coding task from a first look to a delivery with evidence, and asks before it starts anything big
+- **[agent-sign](https://github.com/xiatiandeairen/agent-sign)** — one written record per change: approved before the agent starts, checked against the result afterwards
+- **[agent-context](https://github.com/xiatiandeairen/agent-context)** — keeps the documents an agent reads before it decides: `AGENTS.md`, options turned down, interfaces others depend on
+- **[agent-operate](https://github.com/xiatiandeairen/agent-operate)** — finishes a whole stretch of on-screen work in one go: web pages, iPhone and simulator, Mac apps
+- **[agent-yield](https://github.com/xiatiandeairen/agent-yield)** — lets agents and you take turns on one Mac, and stops the moment you touch it
+- **[agent-craft](https://github.com/xiatiandeairen/agent-craft)** — writes and fixes agent skills, starting from a session that went wrong
+- **[ui-spec](https://github.com/xiatiandeairen/ui-spec)** — say what bothers you about a UI, pick from what it draws, and get a clickable prototype and a spec
+- **[pass-the-ball](https://github.com/xiatiandeairen/pass-the-ball)** — hands items to colleagues in a shared claude.ai doc, and reminds you when the ball is with you
 
 <br/>
 
